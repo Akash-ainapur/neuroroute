@@ -22,3 +22,7 @@ experiments/confidence/out/cache/
 # video build
 promo/node_modules/
 promo/out/
+
+# submission deck build
+submission/node_modules/
+submission/qa/
