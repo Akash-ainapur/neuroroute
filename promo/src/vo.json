@@ -1,0 +1,39 @@
+{
+  "segments": {
+    "price": {
+      "file": "vo/price.mp3",
+      "seconds": 1.515102,
+      "frames": 72
+    },
+    "same": {
+      "file": "vo/same.mp3",
+      "seconds": 2.76898,
+      "frames": 107
+    },
+    "route": {
+      "file": "vo/route.mp3",
+      "seconds": 4.179592,
+      "frames": 152
+    },
+    "check": {
+      "file": "vo/check.mp3",
+      "seconds": 4.675918,
+      "frames": 167
+    },
+    "result": {
+      "file": "vo/result.mp3",
+      "seconds": 3.056327,
+      "frames": 180
+    },
+    "speed": {
+      "file": "vo/speed.mp3",
+      "seconds": 3.291429,
+      "frames": 120
+    },
+    "end": {
+      "file": "vo/end.mp3",
+      "seconds": 2.220408,
+      "frames": 109
+    }
+  }
+}

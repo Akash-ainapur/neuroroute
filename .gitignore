@@ -1,0 +1,24 @@
+# secrets and local config
+.env
+.env.*
+.neon
+.claude/settings.local.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.cache/
+
+# local runtime data (kept: benchmark, filings, index, results, gold-fix audit trail)
+data/llm_cache/
+data/traces.sqlite
+data/results_invalid/
+data/results_pregrade/
+data/results_before_goldfix/
+experiments/confidence/out/cache/
+
+# video build
+promo/node_modules/
+promo/out/

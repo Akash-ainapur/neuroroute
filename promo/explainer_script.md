@@ -1,0 +1,14 @@
+# Explainer voiceover (one line per scene → public/vo2/<scene>.mp3)
+
+intro: This is NeuroRoute. Here is how it works, and why it is built this way.
+problem: Sending every question to the largest model is accurate, but wasteful. Sending everything to the smallest model is cheap, but wrong about one time in four. The challenge: decide, for each question, how much computation it deserves.
+pipeline: Every question flows through the same loop. Estimate its complexity. Build a graph of steps. Execute it. Check confidence. Then stop, or escalate. Every decision, and every cent, is written to a trace.
+estimator: First, the estimator. Fast rules read the question: is it arithmetic, multiple choice, risky, or hard? Then one measured signal. We embed the question and compare it with our document index. Questions about the filings score above zero point five. Everything else, below zero point two five. So retrieval only runs when the documents can actually help.
+graph: Next, a graph of steps. Simple tiers use fixed templates. For hard questions, a medium model proposes its own graph, as JSON, with up to six nodes. A validator checks every operation, dependency and budget before anything runs. If the plan is invalid, we fall back to a template.
+executor: The executor runs independent steps in parallel, on Amazon Bedrock, and records the cost and latency of every call.
+confidence: The hardest problem was confidence. Our first checks passed ten of fifteen wrong answers. So we ran a controlled experiment, comparing rule checks, a Nova Micro verifier, a Nova Lite verifier, and self-consistency. The model verifiers approved answers that only said: check the official report. Self-consistency, asking the small model three more times, caught seventeen of nineteen errors on development data, and held up on the untouched test split.
+escalation: When the check fails, NeuroRoute climbs one tier, but only if the next tier fits the question's budget. At most two escalations. And every stop has a reason: confident, top tier, budget, or insufficient evidence.
+documents: For calculations over documents, numbers are never trusted from a model. The model extracts quoted figures. Code verifies that every quote exists in the source, then does the arithmetic itself. No citation, no answer.
+results: We measured against fixed pipelines on ninety-four graded questions, and kept a test split untouched by tuning. NeuroRoute matches or beats the accuracy of Claude Sonnet alone, at about seventeen to twenty percent lower cost. On document questions, eighty-seven percent, against seven for Sonnet alone.
+limits: What is not finished: image and audio paths, a learned estimator, and a feedback loop that has its plumbing but no labelled data yet. Under our account's rate limits, simple questions also slow down.
+outro: NeuroRoute. Spend computation only where it changes the answer.

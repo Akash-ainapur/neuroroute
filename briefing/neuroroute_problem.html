@@ -1,0 +1,268 @@
+<title>NeuroRoute Problem Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; the pipeline and pathway sections break wider like engineering figures. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #141B2D;
+  --muted: #5A6478;
+  --line: #D9DFE8;
+  --accent: #2F55D4;
+  --accent-soft: #E6ECFD;
+  --warm: #C26A12;
+  --warm-soft: #FBEEDD;
+  --ok: #1E7F5C;
+  --ok-soft: #E2F3EC;
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131F; --surface: #161D2D; --ink: #E7EBF3; --muted: #9AA4B8; --line: #283247;
+    --accent: #7C9BFF; --accent-soft: #1E2A4D; --warm: #F0A54A; --warm-soft: #3A2814;
+    --ok: #5CC99E; --ok-soft: #133328; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131F; --surface: #161D2D; --ink: #E7EBF3; --muted: #9AA4B8; --line: #283247;
+  --accent: #7C9BFF; --accent-soft: #1E2A4D; --warm: #F0A54A; --warm-soft: #3A2814;
+  --ok: #5CC99E; --ok-soft: #133328; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
+.read { max-width: 680px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+section { display: flex; flex-direction: column; gap: 24px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; }
+.sec-head p { color: var(--muted); max-width: 640px; }
+
+header.hero { padding-top: 64px; display: flex; flex-direction: column; gap: 20px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.lane { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lane-label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.9rem; }
+.chip { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
+.chip.big { background: var(--warm-soft); border-color: transparent; color: var(--warm); font-weight: 500; }
+.chip.acc { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
+.arrow { color: var(--muted); }
+.lane p { font-size: 0.95rem; color: var(--muted); }
+
+.problem { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.case { border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.case.waste { background: var(--warm-soft); }
+.case.short { background: var(--accent-soft); }
+.case .tag { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.case.waste .tag { color: var(--warm); }
+.case.short .tag { color: var(--accent); }
+.case p { font-size: 0.98rem; }
+
+.decisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.dq { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; }
+.dq .k { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 7px; margin-top: 3px; white-space: nowrap; }
+.dq p { font-size: 0.98rem; font-weight: 500; }
+
+.pipe-scroll { overflow-x: auto; }
+.pipe { display: grid; grid-template-columns: repeat(6, minmax(130px, 1fr)); gap: 0; min-width: 860px; position: relative; }
+.stage { position: relative; padding: 18px 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-right: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.stage:last-child { margin-right: 0; }
+.stage:not(:last-child)::after {
+  content: ""; position: absolute; right: -19px; top: 50%; width: 14px; height: 2px; background: var(--muted);
+}
+.stage:not(:last-child)::before {
+  content: ""; position: absolute; right: -20px; top: calc(50% - 4px); border-left: 6px solid var(--muted);
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+.stage .n { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.stage h3 { font-size: 0.98rem; }
+.stage p { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.stage.end { background: var(--ok-soft); border-color: transparent; }
+.stage.end h3 { color: var(--ok); }
+.loop { grid-column: 3 / 7; margin-top: 14px; margin-right: 0; border: 1.5px dashed var(--warm); border-top: none; border-radius: 0 0 14px 14px; height: 30px; position: relative; }
+.loop span { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); background: var(--bg); padding: 0 10px; font-family: var(--mono); font-size: 0.78rem; color: var(--warm); white-space: nowrap; }
+.pipe-note { color: var(--muted); font-size: 0.95rem; max-width: 680px; margin-top: 8px; }
+
+.paths { display: flex; flex-direction: column; gap: 12px; }
+.path { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; grid-template-columns: 170px 1fr; gap: 8px 20px; align-items: center; }
+.path .who { display: flex; flex-direction: column; gap: 2px; }
+.path .who strong { font-family: var(--display); font-size: 1.02rem; }
+.path .who span { font-size: 0.88rem; color: var(--muted); }
+.path .route { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar-row { display: flex; align-items: center; gap: 12px; }
+.bar { height: 10px; border-radius: 5px; background: var(--accent); flex: none; }
+.ms { font-family: var(--mono); font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.path.hi .bar { background: var(--warm); }
+.scale { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+.deliver { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dv { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dv .check { width: 22px; height: 22px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+.dv h3 { font-size: 1rem; }
+.dv p { font-size: 0.9rem; color: var(--muted); }
+.dv.key { background: var(--ink); border-color: var(--ink); }
+.dv.key h3, .dv.key p { color: var(--bg); }
+.dv.key .check { background: var(--accent); color: #fff; }
+
+.gaps { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.gaps ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.gaps li strong { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .wrap { gap: 56px; }
+  .compare, .problem { grid-template-columns: 1fr; }
+  .deliver { grid-template-columns: 1fr 1fr; }
+  .path { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) { .deliver { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Hackathon problem statement</span>
+    <h1>NeuroRoute</h1>
+    <p class="lede">A self-optimizing AI inference architecture: a system that designs its own computational pathway for every input, instead of pushing everything through the same model.</p>
+    <div class="compare">
+      <div class="lane">
+        <span class="lane-label">Today: fixed pipeline</span>
+        <div class="flow"><span class="chip">Input</span><span class="arrow">→</span><span class="chip big">Model</span><span class="arrow">→</span><span class="chip">Output</span></div>
+        <p>Every input pays the same cost, whether it needs it or not.</p>
+      </div>
+      <div class="lane">
+        <span class="lane-label">Asked for: adaptive pathway</span>
+        <div class="flow"><span class="chip">Input</span><span class="arrow">→</span><span class="chip acc">Decide the path</span><span class="arrow">→</span><span class="chip">Run</span><span class="arrow">→</span><span class="chip">Check</span></div>
+        <p>Each input gets just enough compute, and more only when the answer isn't trustworthy yet.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Different inputs need very different amounts of effort</h2>
+    </div>
+    <div class="problem">
+      <div class="case waste">
+        <span class="tag">Overspending</span>
+        <h3>A simple query uses a large model</h3>
+        <p>An easy question goes through the most expensive model anyway, wasting cost and time.</p>
+      </div>
+      <div class="case short">
+        <span class="tag">Underserving</span>
+        <h3>A hard query needs more than one model</h3>
+        <p>A difficult question may need several models, tools, retrieval, or multimodal reasoning, which a single fixed model can't provide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">The challenge</span>
+      <h2>Not just which model: seven decisions, made per input</h2>
+      <p>The system must decide all of these dynamically for every request.</p>
+    </div>
+    <div class="decisions">
+      <div class="dq"><span class="k">model</span><p>Which model should run?</p></div>
+      <div class="dq"><span class="k">retrieval</span><p>Is retrieval necessary?</p></div>
+      <div class="dq"><span class="k">modality</span><p>Is vision or audio processing required?</p></div>
+      <div class="dq"><span class="k">tool</span><p>Should an external tool be invoked?</p></div>
+      <div class="dq"><span class="k">verify</span><p>Should another model verify the result?</p></div>
+      <div class="dq"><span class="k">budget</span><p>How much compute budget should be allocated?</p></div>
+      <div class="dq"><span class="k">stop</span><p>When should the system stop reasoning?</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Required architecture</span>
+      <h2>Six stages, with a way back</h2>
+    </div>
+    <div class="pipe-scroll">
+      <div class="pipe">
+        <div class="stage"><span class="n">1</span><h3>Input</h3><p>Text, image or audio request</p></div>
+        <div class="stage"><span class="n">2</span><h3>Complexity estimator</h3><p>How hard and how risky is this?</p></div>
+        <div class="stage"><span class="n">3</span><h3>Model / tool graph generation</h3><p>Build the pathway for this input</p></div>
+        <div class="stage"><span class="n">4</span><h3>Execution</h3><p>Run the models and tools</p></div>
+        <div class="stage"><span class="n">5</span><h3>Confidence check</h3><p>Is the answer good enough?</p></div>
+        <div class="stage end"><span class="n">6</span><h3>Escalate or terminate</h3><p>Return it, or try a stronger path</p></div>
+        <div class="loop"><span>low confidence → escalate to a stronger pathway</span></div>
+      </div>
+    </div>
+    <p class="pipe-note">The confidence check makes this a loop rather than a straight line: a weak answer sends the request back for a more capable pathway, and a good one ends the reasoning.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Example from the brief</span>
+      <h2>Three requests, three pathways</h2>
+      <p>Latency bars are drawn to the same scale.</p>
+    </div>
+    <div class="paths">
+      <div class="path">
+        <div class="who"><strong>Easy request</strong><span>Small model</span></div>
+        <div class="route">
+          <div class="flow"><span class="chip acc">Small model</span></div>
+          <div class="bar-row"><div class="bar" style="width: calc(4.8% + 4px)"></div><span class="ms">120 ms</span></div>
+        </div>
+      </div>
+      <div class="path">
+        <div class="who"><strong>Moderate request</strong><span>RAG + medium model</span></div>
+        <div class="route">
+          <div class="flow"><span class="chip">Retrieval</span><span class="arrow">→</span><span class="chip acc">Medium model</span></div>
+          <div class="bar-row"><div class="bar" style="width: 24%"></div><span class="ms">600 ms</span></div>
+        </div>
+      </div>
+      <div class="path hi">
+        <div class="who"><strong>High-risk request</strong><span>Multiple models + verification</span></div>
+        <div class="route">
+          <div class="flow"><span class="chip">Model A</span><span class="chip">Model B</span><span class="arrow">→</span><span class="chip big">Verifier</span></div>
+          <div class="bar-row"><div class="bar" style="width: calc(100% - 90px)"></div><span class="ms">2.5 s</span></div>
+        </div>
+      </div>
+      <span class="scale">Scale: full bar ≈ 2,500 ms</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Expected output</span>
+      <h2>What teams must demonstrate</h2>
+    </div>
+    <div class="deliver">
+      <div class="dv"><span class="check">✓</span><h3>3+ components or models</h3><p>At least three computational components in the system.</p></div>
+      <div class="dv"><span class="check">✓</span><h3>Dynamic routing</h3><p>The pathway changes with the input.</p></div>
+      <div class="dv"><span class="check">✓</span><h3>Confidence estimation</h3><p>The system judges its own answers.</p></div>
+      <div class="dv"><span class="check">✓</span><h3>Cost and latency tracking</h3><p>Every request's spend and time is measured.</p></div>
+      <div class="dv"><span class="check">✓</span><h3>Automatic escalation</h3><p>Low confidence triggers a stronger pathway.</p></div>
+      <div class="dv key"><span class="check">✓</span><h3>Beats a fixed pipeline</h3><p>A measurable improvement over Input → Model → Output.</p></div>
+    </div>
+  </section>
+
+  <section class="read">
+    <div class="gaps">
+      <span class="eyebrow">What the brief leaves open</span>
+      <ul>
+        <li><strong>No domain or scenario.</strong> The system has to work for general inputs.</li>
+        <li><strong>No scoring rubric, dataset or metric.</strong> Only the expected-output list above.</li>
+        <li><strong>"Self-optimizing" isn't defined.</strong> The title uses it; the text doesn't explain it.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>

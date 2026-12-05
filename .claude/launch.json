@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "neuroroute-live",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "--live", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "neuroroute-mock",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "--port", "8001"],
+      "port": 8001
+    }
+  ]
+}

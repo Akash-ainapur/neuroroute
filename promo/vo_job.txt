@@ -1,0 +1,15 @@
+You are generating a voiceover with the ElevenLabs MCP tools. Work in the current directory (the promo folder).
+
+1. Call creative_list_voices and pick ONE calm, warm, professional narrator voice with American English, suited to an Apple-style product keynote (a mature male narrator voice such as "Brian" or "Daniel"-like is ideal; otherwise the closest premade narration voice). Use the same voice for every line. Print the chosen voice name and id.
+2. For each scene below, call creative_generate_speech ONCE with model_id "eleven_multilingual_v2", that voice_id, generations_count 1, and the exact text. Do not retry a call that was accepted.
+3. Poll creative_get_flow_run_status as instructed by the tool until each generation completes, then find the audio URL in the result and download it with curl to public/vo/<scene>.mp3 (e.g. curl -L -o public/vo/price.mp3 "<url>"). If the file is not mp3, convert it with ffmpeg to public/vo/<scene>.mp3.
+4. At the end print each scene id, file path and whether it succeeded. Do not modify any other files.
+
+Scenes (id: text):
+price: Every question has a price.
+same: Most AI pays the same price... for all of them.
+route: NeuroRoute reads each question, and picks the cheapest path that can answer it.
+check: Then it checks itself. Unsure? It asks again, and escalates only when it must.
+result: The accuracy of the largest model. Without its price.
+speed: Calculations in a millisecond. Documents, with citations.
+end: NeuroRoute. Think only when it matters.

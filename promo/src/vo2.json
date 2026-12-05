@@ -1,0 +1,64 @@
+{
+  "segments": {
+    "confidence": {
+      "file": "vo2/confidence.mp3",
+      "seconds": 31.582041,
+      "frames": 992
+    },
+    "documents": {
+      "file": "vo2/documents.mp3",
+      "seconds": 15.490612,
+      "frames": 510
+    },
+    "escalation": {
+      "file": "vo2/escalation.mp3",
+      "seconds": 14.524082,
+      "frames": 481
+    },
+    "estimator": {
+      "file": "vo2/estimator.mp3",
+      "seconds": 23.902041,
+      "frames": 762
+    },
+    "executor": {
+      "file": "vo2/executor.mp3",
+      "seconds": 7.131429,
+      "frames": 259
+    },
+    "graph": {
+      "file": "vo2/graph.mp3",
+      "seconds": 21.211429,
+      "frames": 681
+    },
+    "intro": {
+      "file": "vo2/intro.mp3",
+      "seconds": 4.257959,
+      "frames": 173
+    },
+    "limits": {
+      "file": "vo2/limits.mp3",
+      "seconds": 13.688163,
+      "frames": 456
+    },
+    "outro": {
+      "file": "vo2/outro.mp3",
+      "seconds": 3.787755,
+      "frames": 198
+    },
+    "pipeline": {
+      "file": "vo2/pipeline.mp3",
+      "seconds": 13.818776,
+      "frames": 460
+    },
+    "problem": {
+      "file": "vo2/problem.mp3",
+      "seconds": 15.960816,
+      "frames": 524
+    },
+    "results": {
+      "file": "vo2/results.mp3",
+      "seconds": 18.390204,
+      "frames": 597
+    }
+  }
+}
