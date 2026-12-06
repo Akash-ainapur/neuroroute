@@ -417,7 +417,7 @@ pres.addSection({ title: "Limits & close" });
   T(s, [{ text: "Spend computation only", options: { breakLine: true } }, { text: "where it ", options: {} }, { text: "changes the answer.", options: { color: PINK } }],
     { x: L, y: 1.75, w: 9.0, h: 2.0, fontFace: DISP, fontSize: 48, lineSpacingMultiple: 0.95 });
   T(s, [{ text: "Neuro", options: { color: INK } }, { text: "Route", options: { color: PINK } }], { x: L, y: 4.55, w: 5, h: 0.5, fontFace: DISP, fontSize: 24 });
-  const links = [["REPO", REPO], ["PROMO · 30 s", "promo/videos/neuroroute_promo.mp4"], ["EXPLAINER · 3 min", "promo/videos/neuroroute_explainer.mp4"], ["RUN", "python server.py --live"]];
+  const links = [["REPO", REPO], ["PROMO · 30 s", "submission/videos/neuroroute_promo.mp4"], ["EXPLAINER · 3 min", "submission/videos/neuroroute_explainer.mp4"], ["RUN", "python server.py --live"]];
   links.forEach(([k, v], i) => {
     label(s, k, { x: L, y: 5.3 + i * 0.36, w: 2.2 });
     T(s, v, { x: L + 2.2, y: 5.27 + i * 0.36, w: 6, h: 0.3, fontFace: MONO, fontSize: 11 });

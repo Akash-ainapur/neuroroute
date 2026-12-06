@@ -10,6 +10,9 @@ query → complexity estimator → graph (template or bounded planner) → paral
 
 Models: Nova Micro (small), Nova Lite (medium), Claude Sonnet 4.6 (large), Titan v2 embeddings (retrieval).
 
+
+**Submission package** (deck, PDF, promo and explainer videos): [`submission/`](submission/).
+
 ## Results (benchmark of 94 questions, graded automatically against gold answers)
 
 Held-out **test** split (42 questions, never used for tuning except one pre-registered threshold check):
