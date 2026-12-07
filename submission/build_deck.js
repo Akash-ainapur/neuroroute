@@ -68,11 +68,10 @@ pres.addSection({ title: "01 Basic information" });
   T(s, [{ text: "Neuro", options: { color: INK } }, { text: "Route", options: { color: PINK } }],
     { x: L, y: 5.25, w: 5, h: 0.5, fontFace: DISP, fontSize: 24 });
   T(s, "Self-Optimizing AI Inference Architecture", { x: L, y: 5.75, w: 6, h: 0.35, fontSize: 15, color: MUTED });
-  const info = [["NAME", "Akash Ainapur"], ["PROJECT ID", "SNH-AI-02"], ["TRACK", "AI"]];
-  info.forEach(([k, v], i) => {
-    const x = 7.55 + i * 1.75;
-    label(s, k, { x, y: 5.3, w: 1.7 });
-    T(s, v, { x, y: 5.6, w: 1.7, h: 0.5, fontSize: 13, color: v.startsWith("[") ? GOLD : INK });
+  const info = [["NAME", "Akash Surendra Ainapur", 7.05, 2.55], ["PROJECT ID", "SNH-AI-02", 9.75, 1.6], ["TRACK", "AI", 11.5, 1.0]];
+  info.forEach(([k, v, x, w]) => {
+    label(s, k, { x, y: 5.3, w });
+    T(s, v, { x, y: 5.6, w, h: 0.5, fontSize: 13, color: v.startsWith("[") ? GOLD : INK });
   });
   label(s, REPO, { x: L, y: 6.85, w: 6, color: FAINT });
 }
